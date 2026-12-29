@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evamm"
+version = "0.1.0"
+description = "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.15"
+# Core dependencies cover dataset preparation, memory construction, Qwen3-VL indexing, and retrieval.
+# The reasoning MLLM is accessed over an OpenAI-compatible HTTP API (e.g., vLLM).
+dependencies = [
+  "numpy>=1.26",
+  "huggingface-hub>=1.5,<2",
+  "pillow>=10",
+  "opencv-python-headless>=4.10,<5",
+  "scenedetect-headless>=0.7,<0.8",
+  "faiss-cpu==1.15.0",
+  "torch==2.13.0",
+  "torchvision==0.28.0",
+  "transformers==5.16.1",
+]
+
+[project.optional-dependencies]
+# Video-MME metadata and optional ASR for missing subtitles.
+videomme = ["pyarrow>=17", "faster-whisper>=1.1"]
+# Optional local vLLM inference server (Linux x86_64).
+vllm = ["vllm==0.28.0; sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["evamm", "evamm.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true

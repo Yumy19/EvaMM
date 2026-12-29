@@ -1,0 +1,47 @@
+{
+  "data_dir": "data/EgoLife",
+  "output_dir": "outputs/egolife/A1_JAKE/memory",
+  "work_dir": "outputs/egolife/A1_JAKE/checkpoints",
+  "days": [
+    "DAY1",
+    "DAY2",
+    "DAY3",
+    "DAY4",
+    "DAY5",
+    "DAY6",
+    "DAY7"
+  ],
+  "collection": {
+    "subject_id": "A1_JAKE",
+    "timezone": "+08:00",
+    "wearer_identity": "Jake",
+    "roster": [
+      "Jake",
+      "Alice",
+      "Tasha",
+      "Lucia",
+      "Katrina",
+      "Shure"
+    ],
+    "evidence_presentation": "timeline",
+    "max_chunk_minutes": 1.5,
+    "short_tail_merge_seconds": 30,
+    "align_transcript_windows": true,
+    "adaptive_sampling": true,
+    "scene_uniform_fps": 2,
+    "adaptive_threshold": 3,
+    "min_content_val": 15,
+    "adaptive_window_width": 2,
+    "candidate_max_side": 512,
+    "event_boundary_seconds": 5,
+    "event_continuation_max_seconds": 180,
+    "api_mode": "chat_completions",
+    "api_reasoning_effort": "low",
+    "api_temperature": 1,
+    "request_timeout_seconds": 900,
+    "force": false,
+    "image_detail": "low",
+    "time_axis": "day_relative"
+  },
+  "max_concurrency": 8
+}

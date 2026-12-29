@@ -1,0 +1,50 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments, caches, and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Generated outputs, logs, and local overrides
+/outputs/
+/work/
+/cache/
+/artifacts/
+/nohup.out
+logs/
+/*.log
+/pids/
+/configs/**/*.local.json
+
+# Downloaded datasets and model weights
+/data/*
+!/data/prebuilt_memories.zip
+/models/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.worktrees/
+
+# Local tests and research documents
+/tests/
+/docs/
